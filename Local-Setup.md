@@ -1,8 +1,8 @@
 # Arranque local
 
 ## Requisitos
-- Node 22 (`.nvmrc`). Windows sin Node en PATH: `fnm install 22 && fnm use 22`.
-- MongoDB en replica set (Prisma lo exige para transacciones). Opciones: Atlas M0, o `mongodb-memory-server-core` como servidor efímero de desarrollo.
+- Node 22 (`.nvmrc`).
+- MongoDB en replica set (Prisma lo exige para transacciones). Atlas M0 o una instancia local iniciada como replica set.
 
 ## Variables
 `apps/api/.env`

@@ -3,7 +3,7 @@
 Pasos manuales por entorno (dev, staging, prod), con respaldo previo (#100). Todos son idempotentes.
 
 ## Variables nuevas
-- `BUSINESS_TIMEZONE=America/Mexico_City` (#74). Obligatoria: la API falla al arrancar sin ella. Pendiente en Dockerfile/k8s (#17).
+- `BUSINESS_TIMEZONE=America/Mexico_City` (#74). Obligatoria: la API falla al arrancar sin ella. Debe definirse en cada entorno donde corre la imagen.
 
 ## Base de datos
 1. `npx prisma db push` tras cada cambio de `schema.prisma`. No borra índices que no conoce.
@@ -25,4 +25,4 @@ Pasos manuales por entorno (dev, staging, prod), con respaldo previo (#100). Tod
 - `GET /expenses/kpis/month` desaparece (usar `/expenses/kpis`).
 
 ## Promoción a producción
-PR `stage → master` con título `chore(release): promote stage to master`. El ruleset `Protected` exige historia lineal: el owner decide entre quitar `required_linear_history` en `master` o promover con rebase.
+PR `stage → master` con título `chore(release): promote stage to master`, con CI en verde. Antes de promover, aplicar en producción los pasos de **Base de datos** que aún no se hayan corrido.

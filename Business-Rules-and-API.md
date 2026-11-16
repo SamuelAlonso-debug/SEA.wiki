@@ -30,7 +30,6 @@ Errores de validación: 400 `{ message: "Errores de validación", errors: issues
 - Día y mes en `BUSINESS_TIMEZONE`, con DST (dos pasadas con `Intl`, sin librerías).
 - `?from=AAAA-MM-DD&to=AAAA-MM-DD` (ambos, ≤ 366 días, inclusivo). Sin query: mes en curso. Errores por campo: formato, `Indica fecha inicial y final`, `La fecha inicial no puede ser posterior a la final`, `El rango máximo es de 366 días`.
 - Respuesta `{ period, previousPeriod, current, previous, change }`. Periodo anterior: mismos días inmediatamente antes; mes completo → mes anterior. `change` en % por campo (`null` sin base). `top-products` no lleva `change`. `summary.todayRevenue/todaySalesCount` siempre son hoy.
-- Pendiente: presets `TODAY`/`MONTH` (#120), orden de clientes (#121), catálogo de etiquetas (#122), agregación en Mongo (#88).
 
 ## Salud
 - `GET /api/health` vivo. `GET /api/health/ready` 200/503 según ping a Mongo. Para sondas (#17) usar periodo ≥ 5 s.
